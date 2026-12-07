@@ -1,18 +1,10 @@
-import { PrismaClient } from "@/generated/prisma/client";
-import { PrismaPg } from "@prisma/adapter-pg";
+/**
+ * @deprecated
+ * Database operations have been migrated directly to Supabase PostgreSQL via:
+ * - `src/lib/supabase-db.js` (Connection pool & SQL executor)
+ * - `src/lib/supabase-client.js` (Direct Supabase client queries)
+ *
+ * Prisma is no longer active in this project.
+ */
+export default null;
 
-const globalForPrisma = globalThis;
-
-const adapter = new PrismaPg({
-  connectionString: process.env.DATABASE_URL,
-});
-
-export const prisma =
-  globalForPrisma.prisma ??
-  new PrismaClient({
-    adapter,
-  });
-
-if (process.env.NODE_ENV !== "production") {
-  globalForPrisma.prisma = prisma;
-}
